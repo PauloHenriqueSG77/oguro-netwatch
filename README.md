@@ -56,3 +56,11 @@ testes/test_netwatch.py  testes automatizados
 Feito com assistência de IA, revisão e conferência minhas. Projeto de
 estudo ligando meu interesse por cibersegurança à prática, sem
 pretensão de ferramenta profissional.
+
+## Parâmetros de segurança e código limpo
+
+Regra permanente dos meus projetos (definida em 30/12/2026): revisar antes de publicar — nenhum segredo no frontend, entradas validadas, consultas parametrizadas, saída escapada contra XSS, permissão conferida em acesso por id (IDOR/BOLA), servidor sem chamar endereço arbitrário (SSRF), senha só com hash forte e salt, limite contra abuso de requisições, rotas administrativas sem exposição/enumeração e erro genérico para o usuário. Código limpo: nomes claros, funções pequenas com uma responsabilidade, erro explícito, testes das regras e refatoração sem mudar comportamento. Abaixo, o que se aplica **neste** projeto — sem afirmar proteção que ele não tem.
+
+- **Aplica:** nenhum segredo no código; scanner recusa faixa que não seja rede privada e deve ser usado **só na própria rede**; SQLite com consulta parametrizada (`VALUES (?, ?)`); `netstat` chamado com lista fixa de argumentos, sem shell e com timeout; resultado da varredura fica local (`relatorio.json`/banco), não publicar rede/IP próprios.
+- **Não se aplica:** login/senha, frontend web/XSS, IDOR/BOLA, SSRF de servidor, rate limit HTTP e rota administrativa — é ferramenta local de terminal, sem servidor exposto. Limite honesto: varredura gera tráfego na rede local; fora da própria rede, não usar.
+- **Código limpo:** módulos separados (scanner, monitor, analisador), função pura de comparação testável e testes da recusa de rede pública.
